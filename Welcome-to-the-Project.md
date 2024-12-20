@@ -1,5 +1,3 @@
-# Welcome to the Project Wiki
-
 ## Contents
 1. [프로젝트 개요](https://github.com/Eco-Five/eco-web-project.wiki.git)
 2. [웹페이지 설계](https://github.com/Eco-Five/eco-web-project.wiki.git)
