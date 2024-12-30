@@ -1,7 +1,7 @@
 ## **1. 콜백(Callback)**
-콜백 함수는 다른 함수의 인자로 전달되어 호출되는 함수입니다. 특정 작업이 끝난 후 실행되도록 설계된 함수로, 순차적 실행이나 작업 흐름 제어에 자주 사용됩니다.
-- 동기적 콜백(Synchronous Callback) : 즉시 호출되는 콜백으로, 주로 일반적인 함수 호출이나 배열 메서드(`forEach, map, filter`) 등에서 사용됩니다.
-- 비동기적 콜백(Asynchronous Callback) : 타이머, 네트워크 요청, 이벤트 처리 등에서 동작하며, 이벤트 루프(Event Loop)에 의해 **콜백 큐(Callback Queue)**에 추가되고, **콜 스택(Call Stack)**이 비었을 때 실행됩니다.
+콜백 함수는 다른 함수의 파라미터에서 호출되는 함수입니다. 순차적 실행이나 작업 흐름 제어에 사용됩니다.
+- 동기적 콜백 : 즉시 호출되는 콜백으로, 주로 일반적인 함수 호출이나 배열 메서드(`forEach, map, filter`) 등에서 사용됩니다.
+- 비동기적 콜백 : 타이머, 네트워크 요청, 이벤트 처리 등에서 동작하며, `Event Loop`에 의해 **`Callback Queue`**에 추가되고, **`Call Stack`**이 비었을 때 실행됩니다.
 - 비동기 작업은 언제 끝날지 모르기 때문에, 결과를 처리할 함수를 미리 파라미터에 전달하고, 작업이 끝나면 호출되게 합니다. 
 - 그 사이에 메인 코드의 흐름은 계속 실행됩니다!
 
@@ -47,5 +47,21 @@ myPromise
 <br />
 
 ## **3. async/await**
-- 프로미스 기반으로 비동기 코드를 동기식 코드처럼 작성할 수 있게 합니다.
-- await은 프로미스가 해결될 때까지 대기합니다.
+- `async/await`은 `Promise`를 기반으로 비동기 코드를 동기식 코드처럼 작성할 수 있게 도와줍니다.
+- `Promise`를 기반이므로 반환객체는 Promise의 resolve, reject와 같은 콜백함수가 처리됩니다.
+- `async`는 비동기 작업을 처리할 함수를 선언합니다.
+- `await`은 `async` 함수 내에서 비동기 작업 결과를 기다리며, 작업이 완료되면 결과값을 반환합니다.
+
+```javascript
+async function runAsyncAwait() {
+   const user = await getUser(1);
+   if (user) {
+      console.log('user: ', user)
+   } else {
+      console.log('유저가 없어요!')
+   }
+}
+
+// 비동기 함수 호출 시, await을 붙이는 이유는 Promise의 결과를 반환받기 위해서 입니다.
+const runAsync = await runAsyncAwait()
+```
