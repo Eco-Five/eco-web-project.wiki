@@ -21,7 +21,6 @@ const obj = {
         console.log(this.name); // 여기서 this는 obj가 아닌 상위 스코프의 this를 가리킴
     },
 };
-
 obj.showName(); // undefined (브라우저에서는 window.name)
 ```
 
