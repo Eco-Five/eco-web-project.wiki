@@ -1,6 +1,6 @@
 ## **1. 리액트에서 세션관리**
 <br/>
->**Javascript** <br/>
+> **Javascript** <br/>
 JavaScript에서 세션을 관리할 때는 보통 서버에서 보내주는 세션 ID(예: 쿠키)를 사용하여 요청을 보내고, 서버에서 이를 기반으로 인증을 처리합니다. 이 과정에서, userId와 같은 정보를 직접적으로 변수로 가져오거나 sessionStorage, localStorage, cookies와 같은 클라이언트 측 저장소에 저장할 수 있습니다.
 
 > **React** <br/>
